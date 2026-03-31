@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block title %}MediClear — My Reports{% endblock %}
+
+{% block extra_styles %}
+<style>
+  .page-header { margin-bottom: 28px; }
+  .page-header h1 { font-size: 28px; margin-bottom: 6px; font-style: italic; }
+  .page-header p { color: var(--ink-soft); font-size: 15px; }
+
+  .empty-state {
+    text-align: center;
+    padding: 60px 24px;
+    color: var(--ink-muted);
+  }
+  .empty-state h3 { font-size: 20px; margin-bottom: 10px; color: var(--ink-soft); }
+  .empty-state p { font-size: 15px; margin-bottom: 24px; }
+
+  .reports-grid { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+  .report-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: box-shadow 0.2s;
+  }
+  .report-card:hover { box-shadow: var(--shadow-md); }
+  .report-card input[type=checkbox] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--teal);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .report-dot {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .report-dot.green { background: var(--green-light); }
+  .report-dot.yellow { background: var(--amber-light); }
+  .report-dot.orange { background: var(--orange-light); }
+  .report-dot.red { background: var(--red-light); }
+
+  .report-info { flex: 1; min-width: 0; }
+  .report-title { font-weight: 600; font-size: 15px; margin-bottom: 2px; }
+  .report-meta { font-size: 13px; color: var(--ink-muted); }
+  .report-status { flex-shrink: 0; }
+
+  .compare-bar {
+    background: var(--ink);
+    color: white;
+    border-radius: var(--radius-sm);
+    padding: 16px 22px;
+    display: none;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .compare-bar.show { display: flex; }
+  .compare-bar p { flex: 1; font-size: 14px; }
+  .compare-bar .btn { font-size: 13px; padding: 8px 18px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>My Reports</h1>
+  <p>All your translated lab reports in one place. Select two to compare trends.</p>
+</div>
+
+{% if error %}
+<div class="alert alert-error">{{ error }}</div>
+{% endif %}
+
+{% if not reports %}
+<div class="card">
+  <div class="empty-state">
+    <div style="font-size:48px;margin-bottom:16px;">📋</div>
+    <h3>No reports yet</h3>
+    <p>Upload your first lab report to get started</p>
+    <a href="/" class="btn btn-primary">Upload a Report</a>
+  </div>
+</div>
+
+{% else %}
+
+<div class="compare-bar" id="compare-bar">
+  <p id="compare-msg">Select exactly 2 reports to compare them</p>
+  <form method="POST" action="/compare" id="compare-form">
+    <input type="hidden" name="report1_id" id="cmp-r1">
+    <input type="hidden" name="report2_id" id="cmp-r2">
+    <button type="submit" class="btn btn-primary" id="compare-btn" disabled>
+      Compare Selected Reports
+    </button>
+  </form>
+</div>
+
+<div class="reports-grid">
+  {% for report in reports | reverse %}
+  <div class="report-card">
+    <input type="checkbox" class="report-check" value="{{ report.id }}" onchange="updateCompare()">
+    <div class="report-dot {{ report.overall_color | default('green') }}">
+      {% if report.overall_color == 'green' %}✅
+      {% elif report.overall_color == 'yellow' %}🟡
+      {% elif report.overall_color == 'orange' %}⚠️
+      {% else %}🔴{% endif %}
+    </div>
+    <div class="report-info">
+      <div class="report-title">{{ report.patient_name }} — {{ report.report_type }}</div>
+      <div class="report-meta">{{ report.timestamp }}</div>
+    </div>
+    <div class="report-status">
+      <span class="badge
+        {% if report.overall_color == 'green' %}badge-green
+        {% elif report.overall_color == 'yellow' %}badge-yellow
+        {% elif report.overall_color == 'orange' %}badge-yellow
+        {% else %}badge-red{% endif %}">
+        {{ report.overall_status }}
+      </span>
+    </div>
+    <a href="/report/{{ report.id }}" class="btn btn-ghost" style="font-size:13px;padding:8px 14px;">View</a>
+  </div>
+  {% endfor %}
+</div>
+
+<a href="/" class="btn btn-primary">
+  + Upload New Report
+</a>
+{% endif %}
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+function updateCompare() {
+  const checked = Array.from(document.querySelectorAll('.report-check:checked'));
+  const bar = document.getElementById('compare-bar');
+  const btn = document.getElementById('compare-btn');
+  const msg = document.getElementById('compare-msg');
+
+  if (checked.length === 0) {
+    bar.classList.remove('show');
+  } else {
+    bar.classList.add('show');
+    if (checked.length === 2) {
+      document.getElementById('cmp-r1').value = checked[0].value;
+      document.getElementById('cmp-r2').value = checked[1].value;
+      btn.disabled = false;
+      msg.textContent = '2 reports selected — ready to compare';
+    } else if (checked.length > 2) {
+      checked[0].checked = false;
+      updateCompare();
+    } else {
+      btn.disabled = true;
+      msg.textContent = 'Select one more report to compare';
+    }
+  }
+}
+</script>
+{% endblock %}

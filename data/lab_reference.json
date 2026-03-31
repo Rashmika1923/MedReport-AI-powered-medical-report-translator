@@ -1,0 +1,240 @@
+{
+  "CBC": {
+    "Hemoglobin": {
+      "male": {"min": 13.5, "max": 17.5, "unit": "g/dL"},
+      "female": {"min": 12.0, "max": 15.5, "unit": "g/dL"},
+      "plain_name": "Hemoglobin (Blood Oxygen Carrier)",
+      "what_it_does": "Carries oxygen from your lungs to every part of your body.",
+      "low_means": "You may feel tired, dizzy, or short of breath. Could indicate anemia.",
+      "high_means": "Blood may be thicker than normal. Could indicate dehydration or a lung condition.",
+      "category": "CBC"
+    },
+    "WBC": {
+      "both": {"min": 4.5, "max": 11.0, "unit": "x10³/µL"},
+      "plain_name": "White Blood Cells (Infection Fighters)",
+      "what_it_does": "These are your body's soldiers that fight infections and diseases.",
+      "low_means": "Your immune system may be weakened, making you more prone to infections.",
+      "high_means": "Your body may be fighting an infection, inflammation, or in rare cases a blood disorder.",
+      "category": "CBC"
+    },
+    "Platelets": {
+      "both": {"min": 150, "max": 400, "unit": "x10³/µL"},
+      "plain_name": "Platelets (Blood Clotting Cells)",
+      "what_it_does": "Help stop bleeding by forming clots when you get a cut or injury.",
+      "low_means": "You may bruise or bleed more easily than normal.",
+      "high_means": "Slightly increased risk of unwanted blood clots.",
+      "category": "CBC"
+    },
+    "Hematocrit": {
+      "male": {"min": 41, "max": 53, "unit": "%"},
+      "female": {"min": 36, "max": 46, "unit": "%"},
+      "plain_name": "Hematocrit (Red Cell Proportion)",
+      "what_it_does": "Shows what percentage of your blood is made up of red blood cells.",
+      "low_means": "Could suggest anemia or blood loss.",
+      "high_means": "Blood may be thicker — possible dehydration or altitude effects.",
+      "category": "CBC"
+    },
+    "MCV": {
+      "both": {"min": 80, "max": 100, "unit": "fL"},
+      "plain_name": "MCV (Red Cell Size)",
+      "what_it_does": "Measures the average size of your red blood cells.",
+      "low_means": "Red cells are smaller than normal — often linked to iron deficiency.",
+      "high_means": "Red cells are larger than normal — often linked to B12 or folate deficiency.",
+      "category": "CBC"
+    },
+    "Neutrophils": {
+      "both": {"min": 1.8, "max": 7.7, "unit": "x10³/µL"},
+      "plain_name": "Neutrophils (Bacteria Fighters)",
+      "what_it_does": "First responders of your immune system — especially against bacteria.",
+      "low_means": "Higher risk of bacterial infections.",
+      "high_means": "Usually means your body is actively fighting a bacterial infection.",
+      "category": "CBC"
+    },
+    "Lymphocytes": {
+      "both": {"min": 1.0, "max": 4.8, "unit": "x10³/µL"},
+      "plain_name": "Lymphocytes (Virus Fighters)",
+      "what_it_does": "Key players in fighting viral infections and building immunity.",
+      "low_means": "Immune system may be weakened.",
+      "high_means": "Body may be fighting a viral infection.",
+      "category": "CBC"
+    },
+    "RBC": {
+      "male": {"min": 4.5, "max": 5.9, "unit": "x10⁶/µL"},
+      "female": {"min": 4.0, "max": 5.2, "unit": "x10⁶/µL"},
+      "plain_name": "Red Blood Cells (Oxygen Carriers)",
+      "what_it_does": "Carry oxygen throughout your body using hemoglobin.",
+      "low_means": "May indicate anemia — causing fatigue and weakness.",
+      "high_means": "Blood may be thicker — could indicate dehydration.",
+      "category": "CBC"
+    }
+  },
+  "Metabolic": {
+    "Glucose": {
+      "both": {"min": 70, "max": 99, "unit": "mg/dL"},
+      "plain_name": "Blood Sugar (Glucose)",
+      "what_it_does": "Your body's main energy source, regulated by insulin.",
+      "low_means": "Blood sugar is too low — you may feel shaky, sweaty, or confused.",
+      "high_means": "Blood sugar is elevated. Levels above 126 mg/dL may indicate diabetes.",
+      "category": "Metabolic"
+    },
+    "HbA1c": {
+      "both": {"min": 0, "max": 5.6, "unit": "%"},
+      "plain_name": "HbA1c (3-Month Blood Sugar Average)",
+      "what_it_does": "Shows your average blood sugar over the past 3 months — the best diabetes marker.",
+      "low_means": "Blood sugar has been well-controlled — excellent!",
+      "high_means": "5.7–6.4% = pre-diabetes risk. Above 6.5% = diabetes. Consult your doctor.",
+      "category": "Metabolic"
+    },
+    "Creatinine": {
+      "male": {"min": 0.74, "max": 1.35, "unit": "mg/dL"},
+      "female": {"min": 0.59, "max": 1.04, "unit": "mg/dL"},
+      "plain_name": "Creatinine (Kidney Filter Test)",
+      "what_it_does": "Shows how well your kidneys are filtering waste from your blood.",
+      "low_means": "May indicate low muscle mass or malnutrition.",
+      "high_means": "Kidneys may not be filtering properly — needs medical attention.",
+      "category": "Metabolic"
+    },
+    "BUN": {
+      "both": {"min": 7, "max": 20, "unit": "mg/dL"},
+      "plain_name": "BUN (Blood Urea Nitrogen — Kidney Health)",
+      "what_it_does": "Another measure of how well your kidneys are working.",
+      "low_means": "May indicate liver disease or poor protein intake.",
+      "high_means": "Kidneys may be struggling to clear waste. Could also mean dehydration.",
+      "category": "Metabolic"
+    },
+    "Sodium": {
+      "both": {"min": 136, "max": 145, "unit": "mEq/L"},
+      "plain_name": "Sodium (Body Fluid Balance)",
+      "what_it_does": "Controls fluid balance, blood pressure, and nerve function.",
+      "low_means": "Too much water relative to salt — can cause headaches or confusion.",
+      "high_means": "Dehydration or kidney issues — your body needs more water.",
+      "category": "Metabolic"
+    },
+    "Potassium": {
+      "both": {"min": 3.5, "max": 5.0, "unit": "mEq/L"},
+      "plain_name": "Potassium (Heart & Muscle Health)",
+      "what_it_does": "Essential for heart rhythm, muscle function, and nerve signals.",
+      "low_means": "Muscle cramps or weakness. Can affect heart rhythm — needs attention.",
+      "high_means": "Too much potassium can affect heart rhythm — may need dietary changes.",
+      "category": "Metabolic"
+    },
+    "ALT": {
+      "male": {"min": 7, "max": 56, "unit": "U/L"},
+      "female": {"min": 7, "max": 45, "unit": "U/L"},
+      "plain_name": "ALT (Liver Health Enzyme)",
+      "what_it_does": "An enzyme produced by liver cells — high levels signal liver stress.",
+      "low_means": "Normal — no concern.",
+      "high_means": "Liver may be inflamed or damaged. Can be caused by alcohol, medications, or fatty liver.",
+      "category": "Metabolic"
+    },
+    "AST": {
+      "both": {"min": 10, "max": 40, "unit": "U/L"},
+      "plain_name": "AST (Liver & Muscle Enzyme)",
+      "what_it_does": "Found in liver and muscle cells — elevated when these tissues are stressed.",
+      "low_means": "Normal — no concern.",
+      "high_means": "Possible liver or muscle damage. Often reviewed alongside ALT.",
+      "category": "Metabolic"
+    },
+    "Total Cholesterol": {
+      "both": {"min": 0, "max": 200, "unit": "mg/dL"},
+      "plain_name": "Total Cholesterol (Heart Risk Indicator)",
+      "what_it_does": "Measures all cholesterol in your blood — a key heart health marker.",
+      "low_means": "Generally healthy.",
+      "high_means": "200–239 = borderline high. Above 240 = high risk for heart disease.",
+      "category": "Metabolic"
+    },
+    "LDL": {
+      "both": {"min": 0, "max": 100, "unit": "mg/dL"},
+      "plain_name": "LDL (Bad Cholesterol)",
+      "what_it_does": "The harmful cholesterol that can build up in artery walls.",
+      "low_means": "Excellent — lower LDL means lower heart disease risk.",
+      "high_means": "Increases risk of heart attacks and strokes. Diet and exercise can help.",
+      "category": "Metabolic"
+    },
+    "HDL": {
+      "male": {"min": 40, "max": 999, "unit": "mg/dL"},
+      "female": {"min": 50, "max": 999, "unit": "mg/dL"},
+      "plain_name": "HDL (Good Cholesterol)",
+      "what_it_does": "The protective cholesterol that carries bad cholesterol away from arteries.",
+      "low_means": "Low HDL increases heart disease risk. Exercise and healthy fats can raise it.",
+      "high_means": "Great news — higher HDL is actually protective for your heart.",
+      "category": "Metabolic"
+    },
+    "Triglycerides": {
+      "both": {"min": 0, "max": 150, "unit": "mg/dL"},
+      "plain_name": "Triglycerides (Blood Fats)",
+      "what_it_does": "Fats stored in your blood — rise after eating fatty or sugary foods.",
+      "low_means": "Normal — healthy range.",
+      "high_means": "150–199 = borderline high. Above 200 = high. Linked to heart disease risk.",
+      "category": "Metabolic"
+    },
+    "TSH": {
+      "both": {"min": 0.4, "max": 4.0, "unit": "mIU/L"},
+      "plain_name": "TSH (Thyroid Function)",
+      "what_it_does": "Controls your thyroid gland which regulates metabolism and energy.",
+      "low_means": "Thyroid may be overactive — could cause anxiety, weight loss, or fast heartbeat.",
+      "high_means": "Thyroid may be underactive — could cause fatigue, weight gain, or feeling cold.",
+      "category": "Metabolic"
+    },
+    "Vitamin D": {
+      "both": {"min": 30, "max": 100, "unit": "ng/mL"},
+      "plain_name": "Vitamin D (Bone & Immunity)",
+      "what_it_does": "Essential for strong bones, muscle function, and immune health.",
+      "low_means": "Very common in India — can cause bone pain, fatigue, and weak immunity. Supplement often helps.",
+      "high_means": "Very high levels from excess supplements can be harmful.",
+      "category": "Metabolic"
+    },
+    "Vitamin B12": {
+      "both": {"min": 200, "max": 900, "unit": "pg/mL"},
+      "plain_name": "Vitamin B12 (Nerve & Blood Health)",
+      "what_it_does": "Essential for nerve function and making healthy red blood cells.",
+      "low_means": "Can cause fatigue, tingling in hands/feet, and memory problems. Common in vegetarians.",
+      "high_means": "Usually harmless from food, but very high levels from supplements need monitoring.",
+      "category": "Metabolic"
+    },
+    "Iron": {
+      "male": {"min": 60, "max": 170, "unit": "µg/dL"},
+      "female": {"min": 50, "max": 170, "unit": "µg/dL"},
+      "plain_name": "Iron (Oxygen Transport Mineral)",
+      "what_it_does": "Used to make hemoglobin which carries oxygen in red blood cells.",
+      "low_means": "Iron deficiency — most common cause of anemia. Causes fatigue and weakness.",
+      "high_means": "Excess iron can damage organs over time. Rarely a concern unless very high.",
+      "category": "Metabolic"
+    },
+    "Uric Acid": {
+      "male": {"min": 3.4, "max": 7.0, "unit": "mg/dL"},
+      "female": {"min": 2.4, "max": 6.0, "unit": "mg/dL"},
+      "plain_name": "Uric Acid (Gout & Kidney Indicator)",
+      "what_it_does": "Waste product from breaking down purines found in many foods.",
+      "low_means": "Usually not a concern.",
+      "high_means": "High uric acid can cause gout (painful joint inflammation) and kidney stones.",
+      "category": "Metabolic"
+    },
+    "eGFR": {
+      "both": {"min": 60, "max": 999, "unit": "mL/min/1.73m²"},
+      "plain_name": "eGFR (Kidney Filtering Rate)",
+      "what_it_does": "Estimates how much blood your kidneys filter per minute — best kidney health indicator.",
+      "low_means": "Below 60 means kidneys are not working at full capacity. Needs monitoring.",
+      "high_means": "Higher is better — means kidneys are filtering efficiently.",
+      "category": "Metabolic"
+    }
+  },
+  "Urine": {
+    "Protein": {
+      "both": {"min": 0, "max": 14, "unit": "mg/dL"},
+      "plain_name": "Urine Protein (Kidney Leak Test)",
+      "what_it_does": "Healthy kidneys keep protein in blood — finding it in urine means possible leakage.",
+      "low_means": "Normal — kidneys are working well.",
+      "high_means": "Kidneys may be leaking protein — can be a sign of kidney disease or diabetes damage.",
+      "category": "Urine"
+    },
+    "pH": {
+      "both": {"min": 4.5, "max": 8.0, "unit": ""},
+      "plain_name": "Urine pH (Acidity Level)",
+      "what_it_does": "Measures how acidic or alkaline your urine is.",
+      "low_means": "More acidic urine — may indicate high protein diet or mild dehydration.",
+      "high_means": "More alkaline — may indicate urinary tract infection.",
+      "category": "Urine"
+    }
+  }
+}

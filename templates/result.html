@@ -1,0 +1,358 @@
+{% extends "base.html" %}
+{% block title %}MediClear — Your Report Results{% endblock %}
+
+{% block extra_styles %}
+<style>
+  /* STATUS BANNER */
+  .status-banner {
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .status-banner.green { background: var(--green-light); border: 1.5px solid #b0ecd0; }
+  .status-banner.yellow { background: var(--amber-light); border: 1.5px solid #fad98a; }
+  .status-banner.orange { background: var(--orange-light); border: 1.5px solid #fac08a; }
+  .status-banner.red { background: var(--red-light); border: 1.5px solid #f5b0b0; }
+
+  .status-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+  .status-icon.green { background: #c8f5de; }
+  .status-icon.yellow { background: #faeab0; }
+  .status-icon.orange { background: #facca0; }
+  .status-icon.red { background: #f5c8c8; }
+
+  .status-content h2 { font-size: 22px; margin-bottom: 8px; }
+  .status-content p { font-size: 15px; color: var(--ink-soft); line-height: 1.7; }
+  .status-meta { font-size: 13px; color: var(--ink-muted); margin-top: 6px; }
+
+  /* SUMMARY GRID */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .summary-box {
+    border-radius: var(--radius-sm);
+    padding: 20px 22px;
+  }
+  .summary-box.concerns { background: var(--red-light); border: 1px solid #f5c0c0; }
+  .summary-box.good { background: var(--green-light); border: 1px solid #b0ecd0; }
+  .summary-box h3 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 12px; }
+  .summary-box.concerns h3 { color: #8a1a1a; }
+  .summary-box.good h3 { color: #1a6a3a; }
+  .summary-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .summary-list li { font-size: 14px; display: flex; align-items: flex-start; gap: 8px; }
+  .summary-list li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; margin-top: 7px; flex-shrink: 0; }
+  .concerns .summary-list li::before { background: var(--red); }
+  .good .summary-list li::before { background: var(--green); }
+  .empty-note { font-size: 14px; font-style: italic; opacity: 0.7; }
+
+  /* PARAMETERS */
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .params-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+
+  .param-card {
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    overflow: hidden;
+    background: var(--white);
+    transition: box-shadow 0.2s;
+  }
+  .param-card:hover { box-shadow: var(--shadow-md); }
+  .param-card.normal { border-left: 4px solid var(--green); }
+  .param-card.slightly_low, .param-card.slightly_high { border-left: 4px solid var(--amber); }
+  .param-card.low, .param-card.high { border-left: 4px solid var(--red); }
+
+  .param-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px 12px;
+    cursor: pointer;
+    gap: 12px;
+  }
+  .param-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+  .param-names { min-width: 0; }
+  .param-name { font-weight: 600; font-size: 15px; }
+  .param-plain { font-size: 13px; color: var(--ink-muted); margin-top: 1px; }
+  .param-value {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .param-value.normal { color: #1a7a45; }
+  .param-value.slightly_low, .param-value.slightly_high { color: #8a5a00; }
+  .param-value.low, .param-value.high { color: #8a1a1a; }
+
+  .param-body {
+    padding: 0 20px 16px;
+    border-top: 1px solid var(--border);
+    display: none;
+  }
+  .param-body.open { display: block; }
+  .param-body-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-top: 14px; }
+  .param-info-item label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-muted); display: block; margin-bottom: 4px; }
+  .param-info-item p { font-size: 14px; color: var(--ink); line-height: 1.6; }
+
+  .chevron {
+    transition: transform 0.2s;
+    color: var(--ink-muted);
+    flex-shrink: 0;
+  }
+  .chevron.open { transform: rotate(180deg); }
+
+  /* DOCTOR QUESTIONS */
+  .questions-card { background: #eef6ff; border: 1.5px solid #bcd9f5; border-radius: var(--radius); padding: 24px 28px; margin-bottom: 24px; }
+  .questions-card h3 { color: #1a4a7a; margin-bottom: 14px; font-size: 15px; }
+  .question-list { display: flex; flex-direction: column; gap: 10px; }
+  .question-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: white;
+    border-radius: 10px;
+    padding: 13px 16px;
+    font-size: 14px;
+    color: var(--ink);
+    border: 1px solid #d0e8f8;
+  }
+  .q-num {
+    width: 24px;
+    height: 24px;
+    background: #1a6ab5;
+    color: white;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* LIFESTYLE TIPS */
+  .tips-card { background: var(--teal-light); border: 1.5px solid #9fe0d8; border-radius: var(--radius); padding: 24px 28px; margin-bottom: 24px; }
+  .tips-card h3 { color: var(--teal-dark); margin-bottom: 14px; font-size: 15px; }
+  .tips-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .tip-item {
+    background: white;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 13px;
+    color: var(--ink);
+    border: 1px solid #b8e8e0;
+    line-height: 1.5;
+  }
+  .tip-icon { font-size: 22px; margin-bottom: 8px; }
+
+  /* DISCLAIMER */
+  .disclaimer {
+    background: var(--cream-dark);
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.6;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  /* ACTION ROW */
+  .action-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+
+  @media (max-width: 640px) {
+    .summary-grid { grid-template-columns: 1fr; }
+    .param-body-grid { grid-template-columns: 1fr; }
+    .tips-grid { grid-template-columns: 1fr; }
+    .status-banner { flex-direction: column; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+{% set color = data.overall_color | default('green') %}
+
+<!-- STATUS BANNER -->
+<div class="status-banner {{ color }}">
+  <div class="status-icon {{ color }}">
+    {% if color == 'green' %}✅
+    {% elif color == 'yellow' %}🟡
+    {% elif color == 'orange' %}⚠️
+    {% else %}🔴{% endif %}
+  </div>
+  <div class="status-content">
+    <h2>{{ data.overall_status }}</h2>
+    <p>{{ data.patient_summary }}</p>
+    <p class="status-meta">
+      {% if patient_name and patient_name != 'Patient' %}For {{ patient_name }} &nbsp;·&nbsp; {% endif %}
+      {{ timestamp }} &nbsp;·&nbsp; {{ data.report_type }}
+    </p>
+  </div>
+</div>
+
+<!-- GOOD NEWS + CONCERNS -->
+<div class="summary-grid">
+  <div class="summary-box good">
+    <h3>✅ What looks good</h3>
+    {% if data.good_news %}
+    <ul class="summary-list">
+      {% for item in data.good_news %}<li>{{ item }}</li>{% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty-note">Review the details below</p>
+    {% endif %}
+  </div>
+  <div class="summary-box concerns">
+    <h3>⚠️ Areas to discuss with doctor</h3>
+    {% if data.key_concerns %}
+    <ul class="summary-list">
+      {% for item in data.key_concerns %}<li>{{ item }}</li>{% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty-note">No major concerns found</p>
+    {% endif %}
+  </div>
+</div>
+
+<!-- PARAMETERS -->
+<p class="section-title">
+  🔬 Your results, explained
+</p>
+<div class="params-list">
+  {% for p in data.parameters %}
+  <div class="param-card {{ p.status }}">
+    <div class="param-header" onclick="toggleParam(this)">
+      <div class="param-left">
+        <div class="param-names">
+          <div class="param-name">{{ p.plain_name or p.name }}</div>
+          {% if p.plain_name and p.plain_name != p.name %}
+          <div class="param-plain">{{ p.name }}</div>
+          {% endif %}
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="param-value {{ p.status }}">{{ p.value }}</div>
+        <span class="badge
+          {% if p.status == 'normal' %}badge-green
+          {% elif p.status in ['slightly_low','slightly_high'] %}badge-yellow
+          {% else %}badge-red{% endif %}">
+          <span class="dot
+            {% if p.status == 'normal' %}dot-green
+            {% elif p.status in ['slightly_low','slightly_high'] %}dot-yellow
+            {% else %}dot-red{% endif %}"></span>
+          {{ p.status_label or p.status | replace('_', ' ') | title }}
+        </span>
+        <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="param-body">
+      <div class="param-body-grid">
+        <div class="param-info-item">
+          <label>What it means for you</label>
+          <p>{{ p.plain_explanation }}</p>
+        </div>
+        <div class="param-info-item">
+          <label>What it measures</label>
+          <p>{{ p.what_it_measures }}</p>
+          <br>
+          <label>Normal range</label>
+          <p>{{ p.normal_range }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- DOCTOR QUESTIONS -->
+<div class="questions-card">
+  <h3>💬 Questions to ask your doctor at your next visit</h3>
+  <div class="question-list">
+    {% for q in data.doctor_questions %}
+    <div class="question-item">
+      <div class="q-num">{{ loop.index }}</div>
+      <span>{{ q }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- LIFESTYLE TIPS -->
+{% if data.lifestyle_tips %}
+<div class="tips-card">
+  <h3>🌿 Lifestyle tips based on your results</h3>
+  <div class="tips-grid">
+    {% set icons = ['🥗', '🏃', '💧'] %}
+    {% for tip in data.lifestyle_tips %}
+    <div class="tip-item">
+      <div class="tip-icon">{{ icons[loop.index0 % 3] }}</div>
+      {{ tip }}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<!-- DISCLAIMER -->
+<div class="disclaimer">
+  <strong>Important:</strong> {{ data.disclaimer }}
+</div>
+
+<!-- ACTIONS -->
+<div class="action-row">
+  <a href="/" class="btn btn-primary">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+    Upload Another Report
+  </a>
+  <a href="/history" class="btn btn-outline">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+    View My Report History
+  </a>
+  <button onclick="window.print()" class="btn btn-ghost">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+    Print / Save as PDF
+  </button>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+function toggleParam(header) {
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.chevron');
+  body.classList.toggle('open');
+  chevron.classList.toggle('open');
+}
+
+// Auto-open concerning params
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.param-card.high, .param-card.low').forEach(card => {
+    const header = card.querySelector('.param-header');
+    if (header) toggleParam(header);
+  });
+});
+</script>
+{% endblock %}
